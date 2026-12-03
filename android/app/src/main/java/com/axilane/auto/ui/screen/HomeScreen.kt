@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -62,7 +63,7 @@ fun HomeScreen(
         item { Spacer(Modifier.height(AxilaneSpace.lg)) }
         item { Header(snapshot, onOpenSettings) }
         item { LivePanel(snapshot) }
-        item { SectionLabel("Connection") }
+        item { SectionLabel("连接方式") }
         items(ConnectionKind.entries) { kind ->
             ConnectionRow(
                 kind = kind,
@@ -87,24 +88,25 @@ private fun Header(snapshot: ReceiverSnapshot, onOpenSettings: () -> Unit) {
             Spacer(Modifier.width(AxilaneSpace.md))
             Column {
                 Text(
-                    "Axilane Auto",
+                    "Axilane-Auto",
                     color = palette.textPrimary,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    snapshot.deviceName ?: "Head unit",
+                    snapshot.deviceName ?: "车载接收端",
                     color = palette.textMuted,
-                    fontSize = 13.sp,
+                    fontSize = 14.sp,
                 )
             }
         }
         OutlinedButton(
             onClick = onOpenSettings,
+            modifier = Modifier.heightIn(min = 48.dp),
             shape = RoundedCornerShape(AxilaneRadius.chip),
             border = BorderStroke(1.dp, palette.hairline),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textSecondary),
-        ) { Text("Settings", fontSize = 14.sp) }
+        ) { Text("设置", fontSize = 14.sp) }
     }
 }
 
@@ -112,19 +114,19 @@ private fun Header(snapshot: ReceiverSnapshot, onOpenSettings: () -> Unit) {
 private fun LivePanel(snapshot: ReceiverSnapshot) {
     val palette = Axilane.palette
     val (label, color) = when (snapshot.state) {
-        ReceiverState.Streaming -> "Connected" to palette.connected
-        ReceiverState.Handshaking -> "Handshaking" to palette.accentSoft
-        ReceiverState.Searching -> "Searching" to palette.accent
-        ReceiverState.Reconnecting -> "Reconnecting" to palette.warning
-        ReceiverState.Blocked -> "Needs attention" to palette.fault
-        ReceiverState.Idle -> "Not connected" to palette.textMuted
+        ReceiverState.Streaming -> "已连接" to palette.connected
+        ReceiverState.Handshaking -> "正在建立连接" to palette.accentSoft
+        ReceiverState.Searching -> "正在搜索" to palette.accent
+        ReceiverState.Reconnecting -> "正在重新连接" to palette.warning
+        ReceiverState.Blocked -> "需要处理" to palette.fault
+        ReceiverState.Idle -> "未连接" to palette.textMuted
     }
     AxilaneCard(Modifier.fillMaxWidth()) {
         Column {
             StatePill(label, color)
             Spacer(Modifier.height(AxilaneSpace.lg))
             Text(
-                snapshot.message ?: "Pick a connection below to start mirroring.",
+                snapshot.message ?: "请选择下方连接方式。",
                 color = palette.textPrimary,
                 fontSize = 15.sp,
             )
@@ -143,11 +145,11 @@ private fun LivePanel(snapshot: ReceiverSnapshot) {
                 }
             }
             val facts = buildList {
-                snapshot.resolution?.let { add("Resolution" to it) }
-                snapshot.fps?.let { add("Frame rate" to "$it fps") }
-                snapshot.codec?.let { add("Codec" to it) }
-                snapshot.latencyMs?.let { add("Latency" to "$it ms") }
-                snapshot.active?.let { add("Transport" to it.label) }
+                snapshot.resolution?.let { add("分辨率" to it) }
+                snapshot.fps?.let { add("帧率" to "$it fps") }
+                snapshot.codec?.let { add("编码" to it) }
+                snapshot.latencyMs?.let { add("延迟" to "$it ms") }
+                snapshot.active?.let { add("连接方式" to it.label) }
                 addAll(snapshot.facts.map { it.label to it.value })
             }
             if (facts.isNotEmpty()) {
@@ -189,17 +191,18 @@ private fun ConnectionRow(
                         fontSize = 16.sp,
                         fontWeight = FontWeight.Medium,
                     )
-                    Text(kind.detail, color = palette.textMuted, fontSize = 13.sp)
+                    Text(kind.detail, color = palette.textMuted, fontSize = 14.sp)
                 }
             }
             Button(
                 onClick = onSelect,
+                modifier = Modifier.heightIn(min = 48.dp),
                 shape = RoundedCornerShape(AxilaneRadius.chip),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (selected) palette.accent else palette.panelRaised,
                     contentColor = if (selected) AxilaneColor.Paper else palette.textSecondary,
                 ),
-            ) { Text(if (selected) "Selected" else "Connect", fontSize = 14.sp) }
+            ) { Text(if (selected) "已选择" else "选择", fontSize = 14.sp) }
         }
     }
 }

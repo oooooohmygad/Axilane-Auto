@@ -28,11 +28,11 @@ enum class ReceiverState {
 
 /** Connection backends this build can drive. */
 enum class ConnectionKind(val label: String, val detail: String) {
-    WifiDirect("Wi-Fi Direct", "Direct link, no router needed"),
-    CarHotspot("Car hotspot", "Join the head unit's own hotspot"),
-    SameLan("Same LAN", "Car and phone share one router"),
-    Usb("USB", "Data cable to the head unit"),
-    CarLife("CarLife", "OPPO/OnePlus car link protocol"),
+    WifiDirect("Wi-Fi 直连", "无需路由器，手机与车机直接连接"),
+    CarHotspot("车机热点", "手机加入车机内置热点"),
+    SameLan("同一局域网", "手机与车机接入同一网络"),
+    Usb("USB 有线", "通过数据线连接车机"),
+    CarLife("CarLife", "车载互联协议（待接入）"),
 }
 
 /** One row of the status strip. */
