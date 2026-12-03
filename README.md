@@ -45,3 +45,7 @@ cd android
 品牌一致性参考 [Impeccable](https://github.com/pbakaus/impeccable)，设计文档参考 [Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md) 与 [Apple 人机界面指南](https://developer.apple.com/design/human-interface-guidelines/)。
 
 本项目不是 Apple 认证产品。公开构建不包含私有配件认证材料。
+
+## 安装包识别
+
+GitHub Actions 生成带提交编号的 APK、包信息和 SHA-256 校验文件。安装后在设置 → 关于核对版本及构建来源；本地构建显示 `local`。应用包名保持 `com.axilane.auto`。签名一致时可覆盖安装；签名不同需先备份配置，再自行决定是否卸载旧包。

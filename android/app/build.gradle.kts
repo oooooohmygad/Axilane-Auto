@@ -37,10 +37,12 @@ android {
         applicationId = "com.axilane.auto"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0.1"
+        versionCode = 2
+        versionName = "1.0.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        val revision = providers.environmentVariable("GITHUB_SHA").orNull?.take(12)?.takeIf { it.matches(Regex("[0-9a-f]{12}")) } ?: "local"
+        buildConfigField("String", "SOURCE_REVISION", "\"$revision\"")
     }
 
     buildTypes {

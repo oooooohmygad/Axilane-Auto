@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.axilane.auto.ui.component.AxilaneMark
 import com.axilane.auto.ui.component.AxilaneCard
+import com.axilane.auto.BuildConfig
 import com.axilane.auto.ui.component.FactRow
 import com.axilane.auto.ui.theme.Axilane
 import com.axilane.auto.ui.theme.AxilaneRadius
@@ -109,6 +110,7 @@ fun SettingsScreen(
                             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                                 FactRow("产品", "Axilane-Auto")
                                 FactRow("版本", version)
+                                FactRow("构建来源", BuildConfig.SOURCE_REVISION)
                                 Text("车载互联接收端，非 Apple 认证产品。", color = palette.textSecondary, fontSize = 14.sp)
                             }
                         }

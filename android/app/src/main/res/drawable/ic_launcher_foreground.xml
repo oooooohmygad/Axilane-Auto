@@ -1,22 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  Adaptive-icon foreground. The AX traces are inset to the 66 dp safe zone so a
-  circular or squircle launcher mask never clips a terminal. Geometry mirrors
-  Branding/Axilane-Auto/mark.svg; keep the two in sync.
--->
+<!-- AX brand mark centered in the 66dp adaptive-icon safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:scaleX="2.35" android:scaleY="2.35" android:translateX="-20" android:translateY="-22">
-        <!-- Lower trace -->
-        <path
-            android:fillColor="#3B7BFF"
-            android:pathData="M36,67 L63,34 Q67,29 72,35 L101,67 L89,67 L67,43 L48,67 Z" />
-        <!-- Upper trace -->
-        <path
-            android:fillColor="#5FE6FF"
-            android:pathData="M68,67 L100,33 L113,33 L81,67 Z" />
+    <group android:scaleX="0.78" android:scaleY="0.78"
+        android:translateX="23.97" android:translateY="39.18">
+        <path android:fillColor="#3B7BFF"
+            android:pathData="M0,38 L27,5 Q31,0 36,6 L65,38 H53 L31,14 L12,38 Z" />
+        <path android:fillColor="#5FE6FF"
+            android:pathData="M32,38 L64,4 H77 L45,38 Z" />
     </group>
 </vector>
