@@ -18,6 +18,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.lifecycleScope
 import com.axilane.auto.core.ReceiverController
+import com.axilane.auto.core.ProjectionProtocol
+import com.axilane.auto.core.ConnectionKind
 import com.axilane.auto.ui.screen.HomeScreen
 import com.axilane.auto.ui.screen.SettingsScreen
 import com.axilane.auto.ui.screen.SplashScreen
@@ -31,6 +33,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val controller = ReceiverController()
+        val preferences = getSharedPreferences("axilane_connection", MODE_PRIVATE)
+        val savedProtocol = ProjectionProtocol.entries.firstOrNull { it.name == preferences.getString("protocol", null) } ?: ProjectionProtocol.CarPlay
+        val savedTransport = ConnectionKind.entries.firstOrNull { it.name == preferences.getString("transport", null) }
+        controller.configure(savedProtocol, savedTransport)
         setContent {
             // The splash only covers a cold start; a saved instance means the activity
             // was recreated (rotation, process restore) and must not replay it.
@@ -57,6 +63,12 @@ class MainActivity : ComponentActivity() {
                                 onToggleTheme = { darkTheme = it },
                                 onBack = { showSettings = false },
                                 version = BuildConfig.VERSION_NAME,
+                                protocol = snapshot.protocol,
+                                transport = snapshot.active,
+                                onSaveConnection = { protocol, transport ->
+                                    preferences.edit().putString("protocol", protocol.name).putString("transport", transport?.name).apply()
+                                    controller.configure(protocol, transport)
+                                },
                             )
                         } else {
                             HomeScreen(

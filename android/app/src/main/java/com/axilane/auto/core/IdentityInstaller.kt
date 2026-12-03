@@ -6,7 +6,7 @@ import java.io.File
 
 /**
  * Stages an accessory identity from the APK assets into the private directory the
- * DiPlay protocol stack reads.
+ * CarPlay protocol stack reads.
  *
  * The stack loads `offline-mfi/identity.pk8` plus `certificate.p7b` from
  * `noBackupFilesDir`, never from assets directly, so a bundled identity has to be

@@ -28,5 +28,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Axilane-Auto"
 include(":app")
-include(":diplay-shared")
-project(":diplay-shared").projectDir = file("../diplay/shared")
+include(":axilane-carplay")
+project(":axilane-carplay").projectDir = file("../protocols/carplay/shared")

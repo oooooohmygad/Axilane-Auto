@@ -62,7 +62,7 @@ android {
 }
 
 dependencies {
-    implementation(project(":diplay-shared"))
+    implementation(project(":axilane-carplay"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)

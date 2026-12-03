@@ -20,13 +20,20 @@ class ReceiverController {
         _state.update(transform)
     }
 
-    /** Called when the driver picks a backend on Home. */
+    fun configure(protocol: ProjectionProtocol, transport: ConnectionKind?) {
+        _state.value = ReceiverSnapshot(
+            protocol = protocol, active = transport,
+            message = "已保存${protocol.label}配置；实际接收服务尚未接入。",
+        )
+    }
+
+    /** 保存传输选择，不伪造连接状态。 */
     fun select(kind: ConnectionKind) {
         _state.update {
             it.copy(
                 active = kind,
                 state = ReceiverState.Idle,
-                message = "已选择${kind.label}，实际连接服务尚未接入。",
+                message = "已选择${it.protocol.label} · ${kind.label}，实际连接服务尚未接入。",
             )
         }
     }

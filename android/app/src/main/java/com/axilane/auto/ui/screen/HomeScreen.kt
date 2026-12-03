@@ -63,6 +63,7 @@ fun HomeScreen(
         item { Spacer(Modifier.height(AxilaneSpace.lg)) }
         item { Header(snapshot, onOpenSettings) }
         item { LivePanel(snapshot) }
+        item { SectionLabel("当前协议 · " + snapshot.protocol.label) }
         item { SectionLabel("连接方式") }
         items(ConnectionKind.entries) { kind ->
             ConnectionRow(
@@ -149,6 +150,7 @@ private fun LivePanel(snapshot: ReceiverSnapshot) {
                 snapshot.fps?.let { add("帧率" to "$it fps") }
                 snapshot.codec?.let { add("编码" to it) }
                 snapshot.latencyMs?.let { add("延迟" to "$it ms") }
+                add("互联协议" to snapshot.protocol.label)
                 snapshot.active?.let { add("连接方式" to it.label) }
                 addAll(snapshot.facts.map { it.label to it.value })
             }
@@ -200,7 +202,7 @@ private fun ConnectionRow(
                 shape = RoundedCornerShape(AxilaneRadius.chip),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (selected) palette.accent else palette.panelRaised,
-                    contentColor = if (selected) AxilaneColor.Paper else palette.textSecondary,
+                    contentColor = if (selected) AxilaneColor.Graphite else palette.textSecondary,
                 ),
             ) { Text(if (selected) "已选择" else "选择", fontSize = 14.sp) }
         }

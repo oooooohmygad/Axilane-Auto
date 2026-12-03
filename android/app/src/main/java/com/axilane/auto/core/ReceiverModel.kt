@@ -26,13 +26,18 @@ enum class ReceiverState {
     Blocked,
 }
 
-/** Connection backends this build can drive. */
+/** 手机互联协议，与网络传输方式独立。 */
+enum class ProjectionProtocol(val label: String, val detail: String) {
+    CarPlay("CarPlay", "Apple 手机原生互联"),
+    AxilaneLink("Axilane Link", "Android 手机自研互联"),
+}
+
+/** 传输方式；是否可用由具体协议实现及设备能力决定。 */
 enum class ConnectionKind(val label: String, val detail: String) {
     WifiDirect("Wi-Fi 直连", "无需路由器，手机与车机直接连接"),
     CarHotspot("车机热点", "手机加入车机内置热点"),
     SameLan("同一局域网", "手机与车机接入同一网络"),
     Usb("USB 有线", "通过数据线连接车机"),
-    CarLife("CarLife", "车载互联协议（待接入）"),
 }
 
 /** One row of the status strip. */
@@ -42,6 +47,7 @@ data class StatusFact(val label: String, val value: String)
 data class ReceiverSnapshot(
     val state: ReceiverState = ReceiverState.Idle,
     val active: ConnectionKind? = null,
+    val protocol: ProjectionProtocol = ProjectionProtocol.CarPlay,
     val deviceName: String? = null,
     val resolution: String? = null,
     val fps: Int? = null,
