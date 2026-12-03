@@ -32,7 +32,7 @@ jobs:
           apk=android/app/build/outputs/apk/debug/app-debug.apk
           tool=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)
           "$tool" dump badging "$apk" > apk-info.txt
-          grep -F "package: name='com.axilane.auto' versionCode='2' versionName='1.0.0.2'" apk-info.txt
+          grep -F "package: name='com.axilane.auto' versionCode='3' versionName='1.0.0.1'" apk-info.txt
           grep -F "application-label:'Axilane-Auto'" apk-info.txt
           printf 'source_commit=%s\n' "$GITHUB_SHA" >> apk-info.txt
           mkdir -p dist
