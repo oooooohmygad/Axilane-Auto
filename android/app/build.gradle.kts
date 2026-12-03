@@ -20,10 +20,11 @@ if (mfiSource != null) {
     listOf("identity.pk8", "certificate.p7b").forEach {
         require(File(mfiSource, it).isFile) { "Missing $it in AXILANE_AUTO_MFI_DIR" }
     }
-    mfiAssets.mkdirs()
+    // assets.srcDir points at the assets ROOT, so identity files must sit under mfi/.
+    val mfiTarget = File(mfiAssets, "mfi").apply { mkdirs() }
     listOf("identity.pk8", "certificate.p7b", "leaf.cer").forEach { name ->
         val src = File(mfiSource, name)
-        if (src.isFile) src.copyTo(File(mfiAssets, name), overwrite = true)
+        if (src.isFile) src.copyTo(File(mfiTarget, name), overwrite = true)
     }
 }
 android {
