@@ -63,12 +63,6 @@ class MainActivity : ComponentActivity() {
                                 onToggleTheme = { darkTheme = it },
                                 onBack = { showSettings = false },
                                 version = BuildConfig.VERSION_NAME,
-                                protocol = snapshot.protocol,
-                                transport = snapshot.active,
-                                onSaveConnection = { protocol, transport ->
-                                    preferences.edit().putString("protocol", protocol.name).putString("transport", transport?.name).apply()
-                                    controller.configure(protocol, transport)
-                                },
                             )
                         } else {
                             HomeScreen(

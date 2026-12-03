@@ -34,7 +34,7 @@
 
 ![启动](Branding/Axilane-Auto/startup.svg)
 
-![设置](Branding/Axilane-Auto/settings.svg)
+![设置](Branding/Axilane-Auto/settings.svg?layout=2)
 
 ## 实现边界
 
@@ -42,4 +42,4 @@
 
 ## 互联设置
 
-保留横屏双栏布局。连接页提供 CarPlay（Apple 手机）和 Axilane Link（Android 手机）两种协议选择，传输选项独立配置。保存并返回只保存真实配置，不宣称已连接。其余未实现的设置保留明确的待接入状态。
+保留横屏双栏布局。连接页固定依次展示配件认证、无线 CarPlay、无线 Axilane Link、Wi-Fi 直连 / 车机热点、同一局域网 / USB 五项。使用统一面板和分隔线，右侧展示真实状态，不显示协议选择器、单选按钮或额外协议分组。底部为“完成并返回”，仅返回主页，不触发未实现的连接操作。底层协议与传输模型独立保留。

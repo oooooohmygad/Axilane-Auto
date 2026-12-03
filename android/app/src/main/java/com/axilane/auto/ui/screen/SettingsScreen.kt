@@ -12,8 +12,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.axilane.auto.core.ProjectionProtocol
-import com.axilane.auto.core.ConnectionKind
 import com.axilane.auto.ui.component.AxilaneMark
 import com.axilane.auto.ui.component.AxilaneCard
 import com.axilane.auto.ui.component.FactRow
@@ -27,16 +25,11 @@ fun SettingsScreen(
     onToggleTheme: (Boolean) -> Unit,
     onBack: () -> Unit,
     version: String,
-    protocol: ProjectionProtocol,
-    transport: ConnectionKind?,
-    onSaveConnection: (ProjectionProtocol, ConnectionKind?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val palette = Axilane.palette
     val sections = listOf("连接", "显示", "音频", "导航", "车辆", "诊断", "高级", "关于")
     var selected by rememberSaveable { mutableStateOf(0) }
-    var draftProtocol by rememberSaveable(protocol) { mutableStateOf(protocol) }
-    var draftTransport by rememberSaveable(transport) { mutableStateOf(transport) }
     val shape = RoundedCornerShape(AxilaneRadius.chip)
     Column(modifier.fillMaxSize().padding(AxilaneSpace.xl),
         verticalArrangement = Arrangement.spacedBy(AxilaneSpace.lg)) {
@@ -73,35 +66,17 @@ fun SettingsScreen(
                     0 -> item {
                         AxilaneCard(Modifier.fillMaxWidth()) {
                             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                                Text("互联协议", fontSize = 18.sp, color = palette.textPrimary, fontWeight = FontWeight.Medium)
-                                ProjectionProtocol.entries.forEach { option ->
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        RadioButton(selected = draftProtocol == option, onClick = {
-                                            if (draftProtocol != option) draftTransport = null
-                                            draftProtocol = option
-                                        })
-                                        Column {
-                                            Text(option.label, color = palette.textPrimary, fontSize = 16.sp)
-                                            Text(option.detail, color = palette.textSecondary, fontSize = 14.sp)
-                                        }
-                                    }
-                                }
+                                FactRow("配件认证", "待接入")
                                 HorizontalDivider(color = palette.hairline)
-                                if (draftProtocol == ProjectionProtocol.CarPlay) {
-                                    FactRow("配件认证", "待接入")
-                                    FactRow("无线 CarPlay", "待接入")
-                                } else {
-                                    FactRow("Axilane Link", "协议开发中")
-                                    FactRow("Android 手机端", "待接入")
-                                }
-                                Text("连接传输方式", fontSize = 18.sp, color = palette.textPrimary, fontWeight = FontWeight.Medium)
-                                ConnectionKind.entries.forEach { option ->
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        RadioButton(selected = draftTransport == option, onClick = { draftTransport = option })
-                                        Text(option.label, color = palette.textPrimary, fontSize = 16.sp)
-                                    }
-                                }
-                                Text("当前仅保存配置，尚不建立实际连接。", color = palette.textSecondary, fontSize = 14.sp)
+                                FactRow("无线 CarPlay", "待接入")
+                                HorizontalDivider(color = palette.hairline)
+                                FactRow("无线 Axilane Link", "待接入")
+                                HorizontalDivider(color = palette.hairline)
+                                FactRow("Wi-Fi 直连 / 车机热点", "待接入")
+                                HorizontalDivider(color = palette.hairline)
+                                FactRow("同一局域网 / USB", "待接入")
+                                Spacer(Modifier.height(8.dp))
+                                Text("连接服务接入后启用相关设置。", color = palette.textSecondary, fontSize = 14.sp)
                             }
                         }
                     }
@@ -146,10 +121,10 @@ fun SettingsScreen(
                 }
             }
         }
-        Button(onClick = { onSaveConnection(draftProtocol, draftTransport); onBack() }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+        Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             shape = shape, colors = ButtonDefaults.buttonColors(containerColor = palette.accent,
                 contentColor = com.axilane.auto.ui.theme.AxilaneColor.Graphite)) {
-            Text("保存并返回", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+            Text("完成并返回", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
