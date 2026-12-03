@@ -16,3 +16,4 @@ android/.kotlin/
 diplay/shared/build/
 diplay/shared/.cxx/
 diplay/shared/.gradle/
+build/mfi-assets/
