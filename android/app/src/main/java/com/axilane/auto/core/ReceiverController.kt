@@ -25,8 +25,8 @@ class ReceiverController {
         _state.update {
             it.copy(
                 active = kind,
-                state = ReceiverState.Searching,
-                message = "Looking for a device over ${kind.label}",
+                state = ReceiverState.Idle,
+                message = "已选择${kind.label}，实际连接服务尚未接入。",
             )
         }
     }

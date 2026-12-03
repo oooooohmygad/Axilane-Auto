@@ -22,7 +22,8 @@ import com.axilane.auto.ui.screen.HomeScreen
 import com.axilane.auto.ui.screen.SettingsScreen
 import com.axilane.auto.ui.screen.SplashScreen
 import com.axilane.auto.ui.theme.AxilaneAutoTheme
-import com.axilane.auto.ui.theme.AxilaneColor
+import com.axilane.auto.ui.theme.Axilane
+import androidx.compose.foundation.layout.safeDrawingPadding
 import com.axilane.auto.ui.theme.AxilaneMotion
 
 class MainActivity : ComponentActivity() {
@@ -42,7 +43,8 @@ class MainActivity : ComponentActivity() {
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .background(AxilaneColor.Graphite),
+                         .background(Axilane.palette.canvas)
+                        .safeDrawingPadding(),
                 ) {
                     Crossfade(
                         targetState = showSettings,

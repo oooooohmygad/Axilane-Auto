@@ -3,7 +3,7 @@ package com.axilane.auto.core
 import com.shilapi.xcertplay.orchestration.CarPlayStatus
 
 /**
- * Maps the DiPlay protocol stack's status into the Axilane receiver model.
+ * Maps the third-party protocol stack's status into the Axilane receiver model.
  *
  * The stack reports 30+ fine-grained phases; the driver only needs six. This mapping is
  * the single place those two vocabularies meet, so a stack change never leaks into a
@@ -16,7 +16,7 @@ internal fun CarPlayStatus.toSnapshot(previous: ReceiverSnapshot): ReceiverSnaps
     is CarPlayStatus.MfiReady,
     -> previous.copy(
         state = ReceiverState.Searching,
-        message = "Pairing with the accessory identity",
+        message = "正在准备配件认证",
     )
 
     is CarPlayStatus.StartingHotspot,
@@ -29,7 +29,7 @@ internal fun CarPlayStatus.toSnapshot(previous: ReceiverSnapshot): ReceiverSnaps
     is CarPlayStatus.RequestingIphonePermission,
     -> previous.copy(
         state = ReceiverState.Searching,
-        message = "Looking for the iPhone",
+        message = "正在搜索 iPhone",
     )
 
     is CarPlayStatus.RunningWireless,
@@ -39,7 +39,7 @@ internal fun CarPlayStatus.toSnapshot(previous: ReceiverSnapshot): ReceiverSnaps
     is CarPlayStatus.SelectingConfiguration,
     -> previous.copy(
         state = ReceiverState.Handshaking,
-        message = "Opening the CarPlay link",
+        message = "正在建立 CarPlay 链路",
     )
 
     is CarPlayStatus.OpeningDataPaths,
@@ -48,17 +48,17 @@ internal fun CarPlayStatus.toSnapshot(previous: ReceiverSnapshot): ReceiverSnaps
     is CarPlayStatus.AttachingNetwork,
     -> previous.copy(
         state = ReceiverState.Handshaking,
-        message = "Establishing the session",
+        message = "正在建立会话",
     )
 
     is CarPlayStatus.RunningControl -> previous.copy(
         state = ReceiverState.Streaming,
-        message = "Connected",
+        message = "已连接",
     )
 
     is CarPlayStatus.ControlEnded -> previous.copy(
         state = ReceiverState.Reconnecting,
-        message = "Link ended, retrying",
+        message = "连接中断，正在重试",
     )
 
     is CarPlayStatus.Failed -> previous.copy(
@@ -69,7 +69,7 @@ internal fun CarPlayStatus.toSnapshot(previous: ReceiverSnapshot): ReceiverSnaps
 
 /** Hotspot details, surfaced as status facts rather than a separate screen. */
 internal fun CarPlayStatus.HotspotReady.toFacts(): List<StatusFact> = listOf(
-    StatusFact("Hotspot", ssid),
-    StatusFact("Band", "$band · channel $channel"),
-    StatusFact("Address", address),
+    StatusFact("热点", ssid),
+    StatusFact("频段", "$band · 信道 $channel"),
+    StatusFact("地址", address),
 )

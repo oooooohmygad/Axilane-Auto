@@ -49,13 +49,13 @@ fun SplashScreen(
             reveal.snapTo(1f)
             delay(400L)
         } else {
-            reveal.animateTo(1f, tween(AxilaneMotion.gentle + 120, easing = FastOutSlowInEasing))
+            reveal.animateTo(1f, tween(AxilaneMotion.splashReveal, easing = FastOutSlowInEasing))
             delay(AxilaneMotion.splashHold.toLong())
         }
-        alpha.animateTo(0f, tween(AxilaneMotion.splashFade))
+        if (reduceMotion) alpha.snapTo(0f) else alpha.animateTo(0f, tween(AxilaneMotion.splashFade))
         // Guarantee the minimum on-screen time even on a fast device.
         val elapsed = SystemClock.uptimeMillis() - started
-        val floor = 900L
+        val floor = if (reduceMotion) 400L else 900L
         if (elapsed < floor) delay(floor - elapsed)
         onFinished()
     }

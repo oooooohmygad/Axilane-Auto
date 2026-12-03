@@ -1,23 +1,12 @@
 package com.axilane.auto.ui.screen
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
-import androidx.compose.material3.Text
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -25,7 +14,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.axilane.auto.ui.component.AxilaneCard
 import com.axilane.auto.ui.component.FactRow
-import com.axilane.auto.ui.component.SectionLabel
 import com.axilane.auto.ui.theme.Axilane
 import com.axilane.auto.ui.theme.AxilaneRadius
 import com.axilane.auto.ui.theme.AxilaneSpace
@@ -39,87 +27,95 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     val palette = Axilane.palette
-    LazyColumn(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(horizontal = AxilaneSpace.xl),
-        verticalArrangement = Arrangement.spacedBy(AxilaneSpace.lg),
-    ) {
-        item { Spacer(Modifier.height(AxilaneSpace.lg)) }
-        item {
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text("Settings", color = palette.textPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold)
-                OutlinedButton(
-                    onClick = onBack,
-                    shape = RoundedCornerShape(AxilaneRadius.chip),
-                    border = BorderStroke(1.dp, palette.hairline),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textSecondary),
-                ) { Text("Done", fontSize = 14.sp) }
+    val sections = listOf("连接", "显示", "音频", "导航", "车辆", "诊断", "高级", "关于")
+    var selected by rememberSaveable { mutableStateOf(0) }
+    val shape = RoundedCornerShape(AxilaneRadius.chip)
+    Column(modifier.fillMaxSize().padding(AxilaneSpace.xl),
+        verticalArrangement = Arrangement.spacedBy(AxilaneSpace.lg)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween) {
+            Column {
+                Text("Axilane-Auto", color = palette.textSecondary, fontSize = 14.sp)
+                Text("车机设置", fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = palette.textPrimary)
             }
+            OutlinedButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp),
+                shape = shape, border = BorderStroke(1.dp, palette.hairline),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = palette.textPrimary)) { Text("完成") }
         }
-        item { SectionLabel("Appearance") }
-        item {
-            AxilaneCard(Modifier.fillMaxWidth()) {
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text("Dark panel", color = palette.textPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
-                        Text(
-                            "Matches the dashboard at night. Turn off for daylight use.",
-                            color = palette.textMuted, fontSize = 13.sp,
-                        )
+        Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(AxilaneSpace.lg)) {
+            LazyColumn(Modifier.widthIn(min = 112.dp, max = 200.dp).weight(0.24f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(sections.size) { index ->
+                    Button(onClick = { selected = index }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        shape = shape, colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selected == index) palette.accent else palette.panel,
+                            contentColor = if (selected == index) com.axilane.auto.ui.theme.AxilaneColor.Graphite else palette.textPrimary),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)) {
+                        Text(sections[index], fontSize = 16.sp, fontWeight = FontWeight.Medium)
                     }
-                    Spacer(Modifier.width(AxilaneSpace.md))
-                    Switch(
-                        checked = darkTheme,
-                        onCheckedChange = onToggleTheme,
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = palette.accent,
-                            checkedTrackColor = palette.panelRaised,
-                        ),
-                    )
+                }
+            }
+            LazyColumn(Modifier.weight(0.76f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                item { Text(sections[selected] + "设置", fontSize = 21.sp, fontWeight = FontWeight.SemiBold, color = palette.textPrimary) }
+                when (selected) {
+                    0 -> item {
+                        AxilaneCard(Modifier.fillMaxWidth()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                Text("连接方式", fontSize = 18.sp, color = palette.textPrimary, fontWeight = FontWeight.Medium)
+                                FactRow("配件认证", "待接入")
+                                HorizontalDivider(color = palette.hairline)
+                                FactRow("无线 CarPlay", "待接入")
+                                FactRow("Wi-Fi 直连 / 车机热点", "待接入")
+                                FactRow("同一局域网 / USB", "待接入")
+                                Text("连接选项将在接收服务接入后启用。当前页面不执行认证或连接操作。", color = palette.textSecondary, fontSize = 14.sp)
+                            }
+                        }
+                    }
+                    1 -> {
+                        item {
+                            AxilaneCard(Modifier.fillMaxWidth()) {
+                                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        Text("深色外观", color = palette.textPrimary, fontSize = 18.sp)
+                                        Text("夜间使用深色，白天可切换浅色。", color = palette.textSecondary, fontSize = 14.sp)
+                                    }
+                                    Switch(checked = darkTheme, onCheckedChange = onToggleTheme,
+                                        colors = SwitchDefaults.colors(checkedThumbColor = palette.accent, checkedTrackColor = palette.panelRaised))
+                                }
+                            }
+                        }
+                        item {
+                            AxilaneCard(Modifier.fillMaxWidth()) {
+                                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    FactRow("显示输出", "跟随车机")
+                                    FactRow("视频编码", "H.264 / H.265")
+                                    FactRow("默认目标帧率", "30 fps")
+                                    Text("以上为设计目标，实际参数以接收会话为准。", fontSize = 14.sp, color = palette.textSecondary)
+                                }
+                            }
+                        }
+                    }
+                    7 -> item {
+                        AxilaneCard(Modifier.fillMaxWidth()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                FactRow("产品", "Axilane-Auto")
+                                FactRow("版本", version)
+                                Text("车载互联接收端，非 Apple 认证产品。", color = palette.textSecondary, fontSize = 14.sp)
+                            }
+                        }
+                    }
+                    else -> item {
+                        AxilaneCard(Modifier.fillMaxWidth()) {
+                            Text("此模块尚未接入实际车机服务，暂不提供可操作的设置。", color = palette.textSecondary, fontSize = 16.sp)
+                        }
+                    }
                 }
             }
         }
-        item { SectionLabel("Display") }
-        item {
-            AxilaneCard(Modifier.fillMaxWidth()) {
-                Column {
-                    FactRow("Output", "Follows the head unit")
-                    Spacer(Modifier.height(AxilaneSpace.sm))
-                    FactRow("Codec", "H.264 · H.265 when supported")
-                    Spacer(Modifier.height(AxilaneSpace.sm))
-                    FactRow("Frame rate", "30 fps default")
-                    Spacer(Modifier.height(AxilaneSpace.md))
-                    Text(
-                        "A display change reconnects CarPlay. Pick a lower resolution first if the picture stutters.",
-                        color = palette.textMuted, fontSize = 13.sp,
-                    )
-                }
-            }
+        Button(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            shape = shape, colors = ButtonDefaults.buttonColors(containerColor = palette.accent,
+                contentColor = com.axilane.auto.ui.theme.AxilaneColor.Graphite)) {
+            Text("完成并返回", fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
         }
-        item { SectionLabel("About") }
-        item {
-            AxilaneCard(Modifier.fillMaxWidth()) {
-                Column {
-                    FactRow("Version", version)
-                    Spacer(Modifier.height(AxilaneSpace.sm))
-                    FactRow("Product", "Axilane Auto")
-                    Spacer(Modifier.height(AxilaneSpace.md))
-                    Text(
-                        "Runs on the head unit and receives CarPlay from the phone. Not an Apple-certified product.",
-                        color = palette.textMuted, fontSize = 13.sp,
-                    )
-                }
-            }
-        }
-        item { Spacer(Modifier.height(AxilaneSpace.xxl)) }
     }
 }

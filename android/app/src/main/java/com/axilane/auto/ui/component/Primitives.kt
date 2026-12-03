@@ -77,7 +77,8 @@ fun FactRow(label: String, value: String, modifier: Modifier = Modifier) {
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = palette.textSecondary, fontSize = 14.sp)
+        Text(label, modifier = Modifier.weight(1f), color = palette.textSecondary, fontSize = 14.sp)
+        Spacer(Modifier.width(AxilaneSpace.md))
         Text(value, color = palette.textPrimary, fontSize = 15.sp, fontWeight = FontWeight.Medium)
     }
 }
@@ -90,9 +91,9 @@ fun SectionLabel(text: String, modifier: Modifier = Modifier) {
         Text(
             text = text,
             color = palette.textSecondary,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.Medium,
-            letterSpacing = 1.1.sp,
+            letterSpacing = 0.sp,
         )
         Spacer(Modifier.height(AxilaneSpace.sm))
     }

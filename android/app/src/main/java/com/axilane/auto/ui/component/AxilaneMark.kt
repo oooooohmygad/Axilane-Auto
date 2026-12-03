@@ -53,23 +53,24 @@ fun AxilaneMark(
             )
         }
         val s = this.size.width / 100f
+        val dx = -24f * s
         // Lower trace: left stem up to the valley and back down.
         val lowerPath = Path().apply {
-            moveTo(36f * s, 67f * s)
-            lineTo(63f * s, 34f * s)
-            quadraticTo(67f * s, 29f * s, 72f * s, 35f * s)
-            lineTo(101f * s, 67f * s)
-            lineTo(89f * s, 67f * s)
-            lineTo(67f * s, 43f * s)
-            lineTo(48f * s, 67f * s)
+            moveTo(36f * s + dx, 67f * s)
+            lineTo(63f * s + dx, 34f * s)
+            quadraticTo(67f * s + dx, 29f * s, 72f * s + dx, 35f * s)
+            lineTo(101f * s + dx, 67f * s)
+            lineTo(89f * s + dx, 67f * s)
+            lineTo(67f * s + dx, 43f * s)
+            lineTo(48f * s + dx, 67f * s)
             close()
         }
         // Upper trace: the forward-cut blade.
         val upperPath = Path().apply {
-            moveTo(68f * s, 67f * s)
-            lineTo(100f * s, 33f * s)
-            lineTo(113f * s, 33f * s)
-            lineTo(81f * s, 67f * s)
+            moveTo(68f * s + dx, 67f * s)
+            lineTo(100f * s + dx, 33f * s)
+            lineTo(113f * s + dx, 33f * s)
+            lineTo(81f * s + dx, 67f * s)
             close()
         }
         val clipped = progress.coerceIn(0f, 1f)
@@ -90,7 +91,7 @@ fun AxilaneWordmark(
     val palette = Axilane.palette
     Column(modifier = modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = "Axilane",
+            text = "Axilane-Auto",
             color = palette.textPrimary,
             fontSize = 22.sp,
             fontWeight = FontWeight.SemiBold,
@@ -131,7 +132,7 @@ fun SplashContent(
                 modifier = Modifier.then(
                     if (alpha < 1f) Modifier else Modifier
                 ),
-                subtitle = "Auto",
+                subtitle = "车载互联",
             )
         }
     }

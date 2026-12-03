@@ -4,9 +4,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /**
- * Axilane Auto design tokens.
+ * Axilane-Auto design tokens.
  *
- * Inherits the Axilane Pulse brand palette unchanged so the car screen and the
+ * Inherits the Axilane brand palette unchanged so the car screen and the
  * phone app read as one product: deep graphite ground, electric blue for the
  * primary signal, soft cyan for live/connected state. Values here are the only
  * place a raw brand colour should appear; screens reference the semantic names.
@@ -27,7 +27,7 @@ object AxilaneColor {
     val Hairline = Color(0xFF2A313F)
     val TextPrimary = Color(0xFFF4F6FA)
     val TextSecondary = Color(0xFF9AA4B5)
-    val TextMuted = Color(0xFF6B7484)
+    val TextMuted = Color(0xFF9AA4B5)
 
     // Daylight equivalents.
     val DayCanvas = Color(0xFFF2F4F8)
@@ -36,7 +36,7 @@ object AxilaneColor {
     val DayHairline = Color(0xFFD3DAE6)
     val DayTextPrimary = Color(0xFF0B0D12)
     val DayTextSecondary = Color(0xFF4A5567)
-    val DayTextMuted = Color(0xFF7C8798)
+    val DayTextMuted = Color(0xFF4A5567)
 
     // Semantic state. Warnings never reuse the brand accent so a fault never
     // reads as "connected".
@@ -86,6 +86,7 @@ object AxilaneMotion {
     const val gentle = 320
 
     /** Splash sequence timings, shared with the startup animation screen. */
-    const val splashHold = 900
+    const val splashHold = 220
+    const val splashReveal = 440
     const val splashFade = 240
 }
