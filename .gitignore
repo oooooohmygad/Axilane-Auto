@@ -11,3 +11,8 @@ android/.kotlin/
 
 # IDE
 .idea/
+
+# Imported protocol module build output
+diplay/shared/build/
+diplay/shared/.cxx/
+diplay/shared/.gradle/

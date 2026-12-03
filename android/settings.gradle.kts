@@ -28,3 +28,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "Axilane-Auto"
 include(":app")
+include(":diplay-shared")
+project(":diplay-shared").projectDir = file("../diplay/shared")
